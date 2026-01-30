@@ -26,16 +26,82 @@ const Home = () => {
 
     const testimonials = [
         {
-            name: 'Priya Sharma',
-            location: 'Mumbai',
-            text: 'Hope Foundation changed my life. Through their skill development program, I learned tailoring and now run my own business.',
+            name: 'Kavita Rawat',
+            location: 'Dehradun',
+            text: 'Vocational training program helped me start my own tailoring business.',
             avatar: '👩',
         },
         {
-            name: 'Rajesh Kumar',
-            location: 'Delhi',
-            text: 'The free medical camp in our village helped my mother get treatment she needed. Forever grateful to this organization.',
+            name: 'Suresh Bisht',
+            location: 'Haridwar',
+            text: 'Medical camp provided free treatment for my family members.',
             avatar: '👨',
+        },
+        {
+            name: 'Anita Negi',
+            location: 'Haldwani, Nainital',
+            text: 'Education support helped my children continue their studies.',
+            avatar: '👩',
+        },
+        {
+            name: 'Rakesh Arya',
+            location: 'Almora',
+            text: 'Clean water initiative brought safe drinking water to our village.',
+            avatar: '👨',
+        },
+        {
+            name: 'Meera Joshi',
+            location: 'Pithoragarh',
+            text: 'Women empowerment workshops gave me confidence and skills.',
+            avatar: '👩',
+        },
+        {
+            name: 'Vijay Singh',
+            location: 'Pauri Garhwal',
+            text: 'Community development project created sustainable jobs in our area.',
+            avatar: '👨',
+        },
+        {
+            name: 'Sunita Panwar',
+            location: 'Udham Singh Nagar',
+            text: 'Skill development program helped me become financially independent.',
+            avatar: '👩',
+        },
+        {
+            name: 'Deepak Rawat',
+            location: 'Chamoli',
+            text: 'Solar energy project brought electricity to our remote village.',
+            avatar: '👨',
+        },
+        {
+            name: 'Priya Bhatt',
+            location: 'Tehri Garhwal',
+            text: 'Healthcare camp provided essential medicines for elderly in our community.',
+            avatar: '👩',
+        },
+        {
+            name: 'Ramesh Kandari',
+            location: 'Rudraprayag',
+            text: 'Agricultural training improved our farming techniques and income.',
+            avatar: '👨',
+        },
+        {
+            name: 'Laxmi Devi',
+            location: 'Champawat',
+            text: 'Literacy program helped me learn to read and write at age 45.',
+            avatar: '👩',
+        },
+        {
+            name: 'Ashok Semwal',
+            location: 'Bageshwar',
+            text: 'Livelihood support helped me establish a small dairy business.',
+            avatar: '👨',
+        },
+        {
+            name: 'Geeta Joshi',
+            location: 'Uttarkashi',
+            text: 'Handicraft training enabled me to sell products and support my family.',
+            avatar: '👩',
         },
     ];
 
@@ -74,8 +140,8 @@ const Home = () => {
                 </div>
             </section>
 
-            {/* Testimonials */}
-            <section className="section-container">
+            {/* Testimonials - Infinite Scrolling Carousel */}
+            <section className="section-container overflow-hidden">
                 <div className="text-center mb-12">
                     <h2 className="text-4xl font-bold text-gray-800 mb-4 font-heading">
                         Stories of Change
@@ -85,32 +151,70 @@ const Home = () => {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-                    {testimonials.map((testimonial, index) => (
-                        <div
-                            key={index}
-                            className="bg-white rounded-xl shadow-lg p-8 hover-lift"
-                        >
-                            <div className="flex items-center mb-4">
-                                <div className="text-5xl mr-4">{testimonial.avatar}</div>
-                                <div>
-                                    <h4 className="font-bold text-gray-800 text-lg">
-                                        {testimonial.name}
-                                    </h4>
-                                    <p className="text-gray-500 text-sm">{testimonial.location}</p>
+                <div className="relative py-4">
+                    {/* Scrolling Container */}
+                    <div className="overflow-hidden">
+                        <div className="flex h-60 gap-6 animate-scroll hover:pause-animation">
+                            {/* First set of testimonials */}
+                            {testimonials.map((testimonial, index) => (
+                                <div
+                                    key={`first-${index}`}
+                                    className="group flex-shrink-0 h-48 w-80 bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl transition-all duration-500 ease-in-out hover:-translate-y-2 cursor-pointer"
+                                >
+                                    <div className="flex items-center mb-4">
+                                        <div className="w-14 h-14 bg-gradient-to-br from-primary-100 to-secondary-100 rounded-full flex items-center justify-center text-3xl mr-3 group-hover:scale-110 transition-transform duration-500 ease-in-out">
+                                            {testimonial.avatar}
+                                        </div>
+                                        <div>
+                                            <h4 className="font-bold text-gray-800 text-base group-hover:text-primary-600 transition-colors duration-300">
+                                                {testimonial.name}
+                                            </h4>
+                                            <p className="text-gray-500 text-sm flex items-center gap-1">
+                                                📍 {testimonial.location}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <p className="text-gray-600 text-sm leading-relaxed">
+                                        "{testimonial.text}"
+                                    </p>
                                 </div>
-                            </div>
-                            <p className="text-gray-600 italic leading-relaxed">
-                                "{testimonial.text}"
-                            </p>
-                        </div>
-                    ))}
-                </div>
-            </section>
+                            ))}
 
+                            {/* Duplicate set for infinite scroll effect */}
+                            {testimonials.map((testimonial, index) => (
+                                <div
+                                    key={`second-${index}`}
+                                    className="group flex-shrink-0 w-80 bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl transition-all duration-500 ease-in-out hover:-translate-y-2 cursor-pointer"
+                                >
+                                    <div className="flex items-center mb-4">
+                                        <div className="w-14 h-14 bg-gradient-to-br from-primary-100 to-secondary-100 rounded-full flex items-center justify-center text-3xl mr-3 group-hover:scale-110 transition-transform duration-500 ease-in-out">
+                                            {testimonial.avatar}
+                                        </div>
+                                        <div>
+                                            <h4 className="font-bold text-gray-800 text-base group-hover:text-primary-600 transition-colors duration-300">
+                                                {testimonial.name}
+                                            </h4>
+                                            <p className="text-gray-500 text-sm flex items-center gap-1">
+                                                📍 {testimonial.location}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <p className="text-gray-600 text-sm leading-relaxed">
+                                        "{testimonial.text}"
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+
+                <p className="text-center text-sm text-gray-500 mt-6">
+                    Hover over cards to pause scrolling
+                </p>
+            </section>
             {/* CTA Section */}
-            <section className="bg-gradient-to-r from-primary-500 to-secondary-500 text-white">
-                <div className="section-container text-center">
+            <section className="bg-gradient-to-r from-primary-500 to-secondary-500 flex items-center justify-center text-white">
+                <div className="section-container text-center flex flex-col items-center">
                     <h2 className="text-4xl font-bold mb-6 font-heading">
                         Your Contribution Matters
                     </h2>
@@ -118,7 +222,7 @@ const Home = () => {
                         Every donation, big or small, helps us reach more people and create lasting impact.
                         Join us in building a better tomorrow.
                     </p>
-                    <DonateButton className="bg-white text-primary-600 hover:bg-gray-100 shadow-2xl" />
+                    <DonateButton className="bg-white  text-primary-600 hover:bg-gray-100 shadow-2xl" />
                 </div>
             </section>
         </div>

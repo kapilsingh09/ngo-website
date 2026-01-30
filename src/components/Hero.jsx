@@ -1,16 +1,33 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 const Hero = () => {
     const navigate = useNavigate();
+    const [currentVideo, setCurrentVideo] = useState(0);
+
+    // Array of video sources
+    const videos = ['/vid1.mp4', '/vid2.mp4'];
+
+    // Switch to next video when current one ends
+    const handleVideoEnd = () => {
+        setCurrentVideo((prev) => (prev + 1) % videos.length);
+    };
 
     return (
         <section className="relative bg-gradient-to-br from-primary-500 via-primary-600 to-secondary-500 text-white overflow-hidden">
-            {/* Background Pattern */}
-            <div className="absolute inset-0 opacity-10">
-                <div className="absolute inset-0" style={{
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-                }}></div>
+            {/* Video Background */}
+            <div className="absolute inset-0 w-full h-full overflow-hidden">
+                <video
+                    key={currentVideo}
+                    className="absolute top-0 left-0 w-full h-full object-cover"
+                    src={videos[currentVideo]}
+                    autoPlay
+                    muted
+                    playsInline
+                    onEnded={handleVideoEnd}
+                />
+                {/* Dark overlay for better text readability */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary-900/70 via-primary-800/60 to-secondary-900/70"></div>
             </div>
 
             <div className="relative section-container">
